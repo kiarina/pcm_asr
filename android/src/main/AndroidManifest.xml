@@ -1,3 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
   package="jp.kiarina.pcm_asr">
+  <!-- Package visibility (API 30+): without this the app cannot see the
+       recognition services, and SpeechRecognizer.isOnDeviceRecognitionAvailable
+       answers false once the OS stops making them visible to every app
+       (a Pixel Fold after its 2026-12 update). -->
+  <queries>
+    <intent>
+      <action android:name="android.speech.RecognitionService" />
+    </intent>
+  </queries>
 </manifest>

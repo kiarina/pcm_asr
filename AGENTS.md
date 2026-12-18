@@ -16,6 +16,7 @@
 
 - 約束は「確定済みの PCM16 区間を 1 つ渡すと、その要求の最終文字が 1 つ返る」だけ。マイクは開かない。
   区間の切り方・VAD・話者の判定は呼び出し側が持つ。partial は返さない
+- Android は manifest に `android.speech.RecognitionService` の `<queries>` を持つ。無いと端末内の認識器が見えず、既定の service（外部の PCM を受けない）に落ちる（Pixel Fold の 2026-12 の更新で顕在化）
 - `prepare()` は `onProgress` で download / install / load / warmup を流す（native は EventChannel `pcm_asr/prepare_progress`）。
   区間の上限は `PcmAsr.maxSegment`（60 秒）で、native を呼ぶ前に Dart で `invalidPcm` にする
 - `support()` は engine・外部 PCM の可否・端末内かどうか・モデルの状態・locale を**別々のフィールド**で返す。

@@ -13,3 +13,7 @@ Spirits Garden の試作が通常の依存で使い、オーナーが本物の�
   を直接 import して `~/.spirits/models/pcm_asr/whisper` を渡している（2026-10-29）。README に書き、main のライブラリからも設定できるようにする
 - [ ] 例題アプリの fixture（`example/assets/segments/`）は `.pubignore` で公開物に入れていない。pub.dev から取った人が例題を動かすには
   `tool/prepare_example_segments.py` で作る必要があることを README に書くか、小さな公開素材を同梱するか決める
+
+- [ ] 0.1.3 を公開する（Android の `<queries>`。CHANGELOG の Unreleased）。Pixel Fold（Android 17、CP4A.261205）で例題の通しが
+  18/18・異常系 10 件すべて合格（2026-12-18）。Spirits Garden はアプリの manifest に同じ宣言を足して先に直してあるので急がない。
+  公開の前にオーナーへ dry-run を見せる

@@ -1,3 +1,12 @@
+## Unreleased
+
+- Android: declare `<queries>` for `android.speech.RecognitionService`. Without it the app cannot
+  see the on-device recognizer, `isOnDeviceRecognitionAvailable` answers false, and `support()`
+  fell back to the default service, which answers `checkRecognitionSupport` with
+  `ERROR_CANNOT_CHECK_SUPPORT` (14) and ignores `EXTRA_AUDIO_SOURCE`. Seen on a Pixel Fold after
+  the December 2026 Android update (CP4A); the July build on a Pixel 6 still made the service
+  visible to every app.
+
 ## 0.1.2
 
 - Windows: the pinned whisper.cpp sources are fetched at configure time (SHA-256 verified) when
