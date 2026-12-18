@@ -1,4 +1,4 @@
-## Unreleased
+## 0.1.3
 
 - Android: declare `<queries>` for `android.speech.RecognitionService`. Without it the app cannot
   see the on-device recognizer, `isOnDeviceRecognitionAvailable` answers false, and `support()`
